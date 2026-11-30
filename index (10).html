@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOXSETU - Healthcare Voice Bridge</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7f2;
+    color: #26352e;
+    overflow-x: hidden;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background: #ffffffee;
+    backdrop-filter: blur(8px);
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #28634c;
+}
+
+.logo span { color: #d47a9e; }
+
+.logo .heart {
+    display: inline-block;
+    animation: beat 1.2s infinite;
+    color: #d47a9e;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+}
+
+header p { font-size: 13px; color: #777; }
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    background: linear-gradient(120deg, #dcefe2, #f9e6ef);
+    padding: 55px 6% 40px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.55;
+    animation: float 9s ease-in-out infinite;
+    pointer-events: none;
+}
+.blob.b1 { width: 260px; height: 260px; background: #a8d8b9; top: -60px; left: -60px; }
+.blob.b2 { width: 220px; height: 220px; background: #f4b6cf; bottom: -50px; right: -40px; animation-delay: -3s; }
+.blob.b3 { width: 160px; height: 160px; background: #c8e6d0; top: 40%; right: 20%; animation-delay: -6s; }
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -25px); }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.badge {
+    display: inline-block;
+    background: #ffffffcc;
+    color: #28634c;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s ease both;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #245b43;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s 0.15s ease both;
+}
+
+.hero h1 .brand {
+    background: linear-gradient(90deg, #28634c, #d47a9e, #28634c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine { to { background-position: 200% center; } }
+
+.hero p.lead {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+    color: #45574c;
+    animation: fadeDown 0.8s 0.3s ease both;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-btn {
+    margin-top: 25px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #28634c;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 8px 25px #28634c55;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeDown 0.8s 0.45s ease both;
+}
+.hero-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #28634c77; }
+
+/* ================= STAGE (animated scene) ================= */
+
+.stage {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    margin: 35px auto 0;
+    background: #ffffffb8;
+    border-radius: 28px;
+    padding: 10px 10px 0;
+    box-shadow: 0 15px 45px #28634c22;
+    animation: rise 1s 0.5s ease both;
+}
+
+.stage svg { width: 100%; height: auto; display: block; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stage-caption {
+    font-size: 14px;
+    color: #526258;
+    padding: 6px 0 16px;
+}
+
+/* ================= MAIN ================= */
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0000000b;
+}
+
+.card h2 { color: #28634c; margin-bottom: 15px; font-size: 25px; }
+
+.description { color: #777; margin-bottom: 22px; line-height: 1.6; }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+label { display: block; font-weight: bold; margin: 15px 0 8px; }
+
+.lang-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.swap-btn {
+    height: 52px;
+    width: 52px;
+    border-radius: 50%;
+    border: none;
+    background: #f9e6ef;
+    color: #b95d83;
+    font-size: 22px;
+    transition: transform 0.4s;
+}
+.swap-btn:hover { transform: rotate(180deg); }
+
+select, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccd8ce;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #fbfcfa;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+select:focus, textarea:focus { outline: none; border-color: #28634c; box-shadow: 0 0 0 3px #28634c22; }
+
+textarea { min-height: 120px; resize: vertical; }
+
+button { cursor: pointer; font-family: inherit; }
+
+.button {
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    background: #28634c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+    transition: transform 0.2s, background 0.2s;
+}
+.button:hover { background: #174832; transform: translateY(-2px); }
+.button:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+.secondary { background: #e7f1e9; color: #28634c; }
+.secondary:hover { background: #d3e6d7; }
+
+.pink { background: #d47a9e; }
+.pink:hover { background: #b95d83; }
+
+/* MICROPHONE */
+
+.voice-area {
+    text-align: center;
+    padding: 25px 10px;
+    background: #f1f7f0;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.mic-wrap { position: relative; display: inline-block; margin-top: 12px; }
+
+.mic-button {
+    position: relative;
+    z-index: 2;
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    border: none;
+    background: #28634c;
+    color: white;
+    font-size: 42px;
+    box-shadow: 0 5px 20px #28634c44;
+    transition: transform 0.2s;
+}
+.mic-button:hover { transform: scale(1.05); }
+
+.mic-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #d94b58;
+    opacity: 0;
+}
+
+.mic-wrap.listening .mic-button { background: #d94b58; animation: pulse 1s infinite; }
+.mic-wrap.listening .mic-ring { animation: ripple 1.5s infinite; }
+.mic-wrap.listening .mic-ring.r2 { animation-delay: 0.75s; }
+
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes ripple {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.9); opacity: 0; }
+}
+
+.voice-area p { margin-top: 15px; color: #526258; }
+
+/* OUTPUT */
+
+.output {
+    background: #f8f4f7;
+    padding: 20px;
+    border-radius: 15px;
+    min-height: 80px;
+    margin: 15px 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    transition: background 0.4s;
+}
+.output.empty { color: #9a9a9a; font-style: italic; }
+.output.flash { animation: flash 0.9s ease; }
+@keyframes flash { 0% { background: #d9f2e1; } 100% { background: #f8f4f7; } }
+
+.loader { display: inline-flex; gap: 6px; align-items: center; color: #28634c; font-style: normal; }
+.loader i {
+    width: 9px; height: 9px; border-radius: 50%; background: #d47a9e;
+    animation: bounce 0.9s infinite;
+}
+.loader i:nth-child(2) { animation-delay: 0.15s; }
+.loader i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce { 50% { transform: translateY(-8px); background: #28634c; } }
+
+.status {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #e7f1e9;
+    color: #28634c;
+    margin: 15px 0;
+    line-height: 1.5;
+    border-left: 5px solid #28634c;
+}
+.status.error { background: #fde8ec; color: #a3263a; border-left-color: #d94b58; }
+
+.note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #79551b;
+    background: #fff8e8;
+    border: 1px solid #f0dfb8;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-top: 16px;
+}
+
+/* STEPS */
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+
+.step {
+    background: #f1f6ef;
+    padding: 22px;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.step:hover { transform: translateY(-6px); box-shadow: 0 10px 25px #28634c22; }
+.step .icon { font-size: 34px; display: block; margin-bottom: 8px; }
+.step h3 { color: #28634c; margin-bottom: 10px; }
+.step p { color: #66736a; line-height: 1.5; }
+
+/* HAPPY PATIENT */
+
+.happy {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+    align-items: center;
+    background: linear-gradient(120deg, #fdf0f5, #eef7f0);
+}
+
+.happy svg { width: 100%; height: auto; }
+
+.quote {
+    font-size: 21px;
+    line-height: 1.6;
+    color: #245b43;
+    font-weight: bold;
+}
+.quote small { display: block; font-size: 15px; color: #777; font-weight: normal; margin-top: 10px; }
+
+.stats { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+.stat { background: white; padding: 14px 18px; border-radius: 14px; box-shadow: 0 4px 14px #0000000a; }
+.stat b { font-size: 24px; color: #d47a9e; display: block; }
+.stat span { font-size: 13px; color: #66736a; }
+
+/* FOOTER */
+
+footer {
+    background: #245b43;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.8;
+}
+footer h2 { letter-spacing: 3px; }
+
+@media (max-width: 650px) {
+    .hero h1 { font-size: 30px; }
+    .steps { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+    header p { display: none; }
+    .happy { grid-template-columns: 1fr; text-align: center; }
+    .happy svg { max-width: 230px; margin: auto; }
+    .stats { justify-content: center; }
+    .lang-row { grid-template-columns: 1fr; }
+    .swap-btn { margin: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VOX<span>SETU</span> <span class="heart">♡</span></div>
+    <p>Healthcare Voice Bridge</p>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <div class="hero-content">
+        <div class="badge">🌉 Setu = Bridge · Vox = Voice</div>
+
+        <h1>Your Voice, Your Language,<br>Your Healthcare — <span class="brand">VOXSETU</span></h1>
+
+        <p class="lead">
+            Breaking language barriers between rural patients and doctors using
+            Artificial Intelligence. Speak in your mother tongue and let VOXSETU
+            help the doctor understand you.
+        </p>
+
+        <button class="hero-btn" onclick="startApp()">Get Started →</button>
+
+        <!-- ===== ANIMATED SCENE: Patient ⇄ VOXSETU ⇄ Doctor ===== -->
+        <div class="stage">
+            <svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="A patient and a doctor talking through VOXSETU, which translates between them">
+                <defs>
+                    <radialGradient id="coreGrad" cx="40%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="#3f8f6d"/>
+                        <stop offset="60%" stop-color="#28634c"/>
+                        <stop offset="100%" stop-color="#b95d83"/>
+                    </radialGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="8" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- floating medical icons -->
+                <g opacity="0.35" font-size="22" fill="#28634c">
+                    <text x="300" y="60">✚<animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="4s" repeatCount="indefinite"/></text>
+                    <text x="600" y="70" fill="#d47a9e">♥<animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3.4s" repeatCount="indefinite"/></text>
+                    <text x="420" y="370">✚<animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" repeatCount="indefinite"/></text>
+                    <text x="520" y="360" fill="#d47a9e">♥<animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="4.4s" repeatCount="indefinite"/></text>
+                </g>
+
+                <!-- ground shadows -->
+                <ellipse cx="150" cy="352" rx="80" ry="10" fill="#28634c" opacity="0.12"/>
+                <ellipse cx="750" cy="352" rx="80" ry="10" fill="#28634c" opacity="0.12"/>
+
+                <!-- voice paths (dots travel along them, passing through VOXSETU) -->
+                <path id="toDoctor" d="M200 170 Q320 110 450 185 Q580 110 700 165"
+                      fill="none" stroke="#28634c" stroke-width="2" stroke-dasharray="6 8" opacity="0.3">
+                    <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+                </path>
+                <path id="toPatient" d="M700 205 Q580 265 450 190 Q320 265 200 205"
+                      fill="none" stroke="#d47a9e" stroke-width="2" stroke-dasharray="6 8" opacity="0.3">
+                    <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+                </path>
+
+                <!-- green dots: patient → doctor (0s–2s of every 8s) -->
+                <g fill="#28634c">
+                    <circle r="7"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.25;1" calcMode="linear"><mpath href="#toDoctor"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.25;0.26;1" dur="8s" begin="0s" repeatCount="indefinite"/></circle>
+                    <circle r="5"><animateMotion dur="8s" begin="0.25s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.22;1" calcMode="linear"><mpath href="#toDoctor"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.22;0.23;1" dur="8s" begin="0.25s" repeatCount="indefinite"/></circle>
+                    <circle r="4"><animateMotion dur="8s" begin="0.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.19;1" calcMode="linear"><mpath href="#toDoctor"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.19;0.2;1" dur="8s" begin="0.5s" repeatCount="indefinite"/></circle>
+                </g>
+
+                <!-- pink dots: doctor → patient (4s–6s of every 8s) -->
+                <g fill="#d47a9e">
+                    <circle r="7" opacity="0"><animateMotion dur="8s" begin="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.25;1" calcMode="linear"><mpath href="#toPatient"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.25;0.26;1" dur="8s" begin="4s" repeatCount="indefinite"/></circle>
+                    <circle r="5" opacity="0"><animateMotion dur="8s" begin="4.25s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.22;1" calcMode="linear"><mpath href="#toPatient"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.22;0.23;1" dur="8s" begin="4.25s" repeatCount="indefinite"/></circle>
+                    <circle r="4" opacity="0"><animateMotion dur="8s" begin="4.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.19;1" calcMode="linear"><mpath href="#toPatient"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.19;0.2;1" dur="8s" begin="4.5s" repeatCount="indefinite"/></circle>
+                </g>
+
+                <!-- ============ VOXSETU CORE (centre of attraction) ============ -->
+                <g transform="translate(450 190)">
+                    <!-- ripples -->
+                    <circle r="60" fill="none" stroke="#28634c" stroke-width="3">
+                        <animate attributeName="r" values="60;130" dur="2.4s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0" dur="2.4s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle r="60" fill="none" stroke="#d47a9e" stroke-width="3">
+                        <animate attributeName="r" values="60;130" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <!-- rotating rings -->
+                    <circle r="96" fill="none" stroke="#28634c" stroke-width="2.5" stroke-dasharray="4 12" opacity="0.6">
+                        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+                    </circle>
+                    <g>
+                        <circle r="78" fill="none" stroke="#d47a9e" stroke-width="3" stroke-dasharray="70 40" opacity="0.8"/>
+                        <circle cx="78" cy="0" r="6" fill="#d47a9e"/>
+                        <circle cx="-78" cy="0" r="6" fill="#28634c"/>
+                        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="7s" repeatCount="indefinite"/>
+                    </g>
+
+                    <!-- glowing core -->
+                    <g>
+                        <circle r="62" fill="url(#coreGrad)" filter="url(#glow)"/>
+                        <animateTransform attributeName="transform" type="scale" values="1;1.05;1" dur="2s" repeatCount="indefinite"/>
+                    </g>
+
+                    <!-- mic icon -->
+                    <rect x="-7" y="-44" width="14" height="22" rx="7" fill="#fff"/>
+                    <path d="M-12 -32 Q-12 -16 0 -16 Q12 -16 12 -32" fill="none" stroke="#fff" stroke-width="2.5"/>
+                    <line x1="0" y1="-16" x2="0" y2="-11" stroke="#fff" stroke-width="2.5"/>
+
+                    <text y="8" text-anchor="middle" font-size="21" font-weight="900" fill="#fff"
+                          letter-spacing="2" font-family="Segoe UI, Arial, sans-serif">VOXSETU</text>
+
+                    <!-- equalizer bars -->
+                    <g fill="#f9e6ef">
+                        <rect x="-22" y="20" width="6" height="14" rx="3"><animate attributeName="height" values="6;20;6" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="27;20;27" dur="0.8s" repeatCount="indefinite"/></rect>
+                        <rect x="-11" y="20" width="6" height="14" rx="3"><animate attributeName="height" values="18;6;18" dur="0.7s" repeatCount="indefinite"/><animate attributeName="y" values="21;27;21" dur="0.7s" repeatCount="indefinite"/></rect>
+                        <rect x="0" y="20" width="6" height="14" rx="3"><animate attributeName="height" values="8;22;8" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="26;19;26" dur="0.9s" repeatCount="indefinite"/></rect>
+                        <rect x="11" y="20" width="6" height="14" rx="3"><animate attributeName="height" values="16;6;16" dur="0.6s" repeatCount="indefinite"/><animate attributeName="y" values="22;27;22" dur="0.6s" repeatCount="indefinite"/></rect>
+                    </g>
+                </g>
+
+                <!-- ============ PATIENT (left) ============ -->
+                <g>
+                    <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3s" repeatCount="indefinite"/>
+                    <!-- saree body -->
+                    <path d="M95 345 Q98 225 150 210 Q202 225 205 345 Z" fill="#d47a9e"/>
+                    <path d="M120 215 L190 345 L205 345 Q200 250 175 218 Z" fill="#28634c" opacity="0.85"/>
+                    <!-- neck & head -->
+                    <rect x="140" y="180" width="20" height="32" fill="#b97a55"/>
+                    <circle cx="150" cy="112" r="18" fill="#a9a9a9"/>
+                    <ellipse cx="150" cy="155" rx="34" ry="38" fill="#c98b62"/>
+                    <path d="M116 152 Q114 112 150 115 Q186 112 184 152 Q176 128 150 127 Q124 128 116 152Z" fill="#bdbdbd"/>
+                    <circle cx="150" cy="138" r="3" fill="#c0392b"/>
+                    <!-- glasses -->
+                    <circle cx="137" cy="153" r="9" fill="none" stroke="#5a4a3a" stroke-width="2"/>
+                    <circle cx="163" cy="153" r="9" fill="none" stroke="#5a4a3a" stroke-width="2"/>
+                    <line x1="146" y1="153" x2="154" y2="153" stroke="#5a4a3a" stroke-width="2"/>
+                    <circle cx="137" cy="153" r="2.5" fill="#3a2a20"/>
+                    <circle cx="163" cy="153" r="2.5" fill="#3a2a20"/>
+                    <!-- talking mouth: speaks 0–2s -->
+                    <ellipse cx="150" cy="175" rx="7" ry="2" fill="#7a3b2a">
+                        <animate attributeName="ry" values="2;5;2;5;2;5;2;2" keyTimes="0;0.04;0.08;0.12;0.16;0.2;0.25;1" dur="8s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <!-- hand holding stick -->
+                    <line x1="95" y1="250" x2="85" y2="345" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="96" cy="255" r="9" fill="#c98b62"/>
+                    <text x="150" y="375" text-anchor="middle" font-size="15" font-weight="bold" fill="#28634c"
+                          font-family="Segoe UI, Arial, sans-serif">Patient · मराठी</text>
+                </g>
+
+                <!-- ============ DOCTOR (right) ============ -->
+                <g>
+                    <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+                    <!-- coat -->
+                    <path d="M690 345 Q693 220 750 206 Q807 220 810 345 Z" fill="#ffffff" stroke="#cfdcd3" stroke-width="2"/>
+                    <path d="M735 210 L750 260 L765 210 Z" fill="#28634c"/>
+                    <line x1="750" y1="260" x2="750" y2="345" stroke="#cfdcd3" stroke-width="2"/>
+                    <!-- stethoscope -->
+                    <path d="M732 214 Q722 270 750 285 Q778 270 768 214" fill="none" stroke="#34495e" stroke-width="3"/>
+                    <circle cx="750" cy="290" r="7" fill="#7f8c8d"/>
+                    <!-- badge -->
+                    <rect x="770" y="270" width="26" height="16" rx="3" fill="#d47a9e"/>
+                    <text x="783" y="282" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">+</text>
+                    <!-- neck & head -->
+                    <rect x="740" y="176" width="20" height="32" fill="#a8704a"/>
+                    <ellipse cx="750" cy="150" rx="34" ry="38" fill="#b97a55"/>
+                    <path d="M716 145 Q712 108 750 108 Q790 108 784 145 Q778 124 750 124 Q726 124 716 145Z" fill="#2b1d16"/>
+                    <circle cx="738" cy="150" r="3" fill="#2b1d16"/>
+                    <circle cx="762" cy="150" r="3" fill="#2b1d16"/>
+                    <!-- nodding head + talking mouth: listens 2–4s, speaks 4–6s -->
+                    <ellipse cx="750" cy="170" rx="7" ry="2" fill="#6b2f22">
+                        <animate attributeName="ry" values="2;2;5;2;5;2;5;2;2" keyTimes="0;0.5;0.54;0.58;0.62;0.66;0.7;0.75;1" dur="8s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <path d="M742 168 Q750 162 758 168" fill="none" stroke="#6b2f22" stroke-width="2" opacity="0"/>
+                    <!-- clipboard -->
+                    <rect x="800" y="235" width="34" height="44" rx="4" fill="#e7f1e9" stroke="#28634c" stroke-width="2"/>
+                    <line x1="806" y1="248" x2="828" y2="248" stroke="#28634c" stroke-width="2"/>
+                    <line x1="806" y1="257" x2="828" y2="257" stroke="#28634c" stroke-width="2"/>
+                    <line x1="806" y1="266" x2="820" y2="266" stroke="#28634c" stroke-width="2"/>
+                    <text x="750" y="375" text-anchor="middle" font-size="15" font-weight="bold" fill="#28634c"
+                          font-family="Segoe UI, Arial, sans-serif">Doctor · English</text>
+                </g>
+
+                <!-- ============ SPEECH BUBBLES (8s story loop) ============ -->
+                <g font-family="Segoe UI, Nirmala UI, Mangal, Arial, sans-serif" font-size="17" font-weight="bold">
+                    <!-- 1. patient speaks Marathi -->
+                    <g opacity="0">
+                        <rect x="55" y="25" width="200" height="48" rx="16" fill="#fff" stroke="#d47a9e" stroke-width="2"/>
+                        <path d="M140 73 L150 90 L160 73" fill="#fff" stroke="#d47a9e" stroke-width="2"/>
+                        <rect x="141" y="70" width="18" height="5" fill="#fff"/>
+                        <text x="155" y="56" text-anchor="middle" fill="#b95d83">मला ताप आहे 🤒</text>
+                        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.23;0.26;1" dur="8s" repeatCount="indefinite"/>
+                    </g>
+                    <!-- 2. doctor understands in English -->
+                    <g opacity="0">
+                        <rect x="645" y="25" width="210" height="48" rx="16" fill="#fff" stroke="#28634c" stroke-width="2"/>
+                        <path d="M740 73 L750 90 L760 73" fill="#fff" stroke="#28634c" stroke-width="2"/>
+                        <rect x="741" y="70" width="18" height="5" fill="#fff"/>
+                        <text x="750" y="56" text-anchor="middle" fill="#28634c">"I have a fever" ✓</text>
+                        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.25;0.28;0.48;0.51;1" dur="8s" repeatCount="indefinite"/>
+                    </g>
+                    <!-- 3. doctor replies -->
+                    <g opacity="0">
+                        <rect x="630" y="25" width="240" height="48" rx="16" fill="#fff" stroke="#28634c" stroke-width="2"/>
+                        <path d="M740 73 L750 90 L760 73" fill="#fff" stroke="#28634c" stroke-width="2"/>
+                        <rect x="741" y="70" width="18" height="5" fill="#fff"/>
+                        <text x="750" y="56" text-anchor="middle" fill="#28634c">Rest &amp; drink water 💧</text>
+                        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.53;0.73;0.76;1" dur="8s" repeatCount="indefinite"/>
+                    </g>
+                    <!-- 4. patient hears it in Marathi -->
+                    <g opacity="0">
+                        <rect x="40" y="25" width="230" height="48" rx="16" fill="#fff" stroke="#d47a9e" stroke-width="2"/>
+                        <path d="M140 73 L150 90 L160 73" fill="#fff" stroke="#d47a9e" stroke-width="2"/>
+                        <rect x="141" y="70" width="18" height="5" fill="#fff"/>
+                        <text x="155" y="56" text-anchor="middle" fill="#b95d83">आराम करा, पाणी प्या 😊</text>
+                        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.78;0.97;1" dur="8s" repeatCount="indefinite"/>
+                    </g>
+                </g>
+            </svg>
+            <p class="stage-caption">Patient speaks Marathi → <b>VOXSETU</b> translates → Doctor understands and replies → Patient hears it in Marathi</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <div id="status" class="status">
+        Welcome to VOXSETU! Select your language and start speaking.
+    </div>
+
+    <!-- ================= PATIENT ================= -->
+
+    <div class="card reveal" id="mainApp">
+
+        <h2>👵 Patient Voice Assistant</h2>
+
+        <p class="description">
+            Don't know English? Cannot type? Don't worry!
+            Just speak in the language you are comfortable with.
+        </p>
+
+        <div class="lang-row">
+            <div>
+                <label for="patientLang">Patient's Mother Tongue</label>
+                <select id="patientLang">
+                    <option value="hi">हिन्दी - Hindi</option>
+                    <option value="mr" selected>मराठी - Marathi</option>
+                    <option value="te">తెలుగు - Telugu</option>
+                    <option value="kn">ಕನ್ನಡ - Kannada</option>
+                    <option value="ta">தமிழ் - Tamil</option>
+                    <option value="bn">বাংলা - Bengali</option>
+                    <option value="gu">ગુજરાતી - Gujarati</option>
+                    <option value="ml">മലയാളം - Malayalam</option>
+                    <option value="pa">ਪੰਜਾਬੀ - Punjabi</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <button class="swap-btn" onclick="swapLanguages()" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+            <div>
+                <label for="doctorLang">Doctor's Language</label>
+                <select id="doctorLang">
+                    <option value="en" selected>English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="mr">Marathi</option>
+                    <option value="te">Telugu</option>
+                    <option value="kn">Kannada</option>
+                    <option value="ta">Tamil</option>
+                    <option value="bn">Bengali</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="pa">Punjabi</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="voice-area">
+            <h3>🎙 Speak Your Problem</h3>
+
+            <div class="mic-wrap" id="micWrap">
+                <span class="mic-ring"></span>
+                <span class="mic-ring r2"></span>
+                <button class="mic-button" id="micBtn" onclick="startListening()" aria-label="Start or stop speaking">🎤</button>
+            </div>
+
+            <p id="micStatus">Press the microphone to start speaking.</p>
+            <p>Speak slowly and clearly. Press the microphone again to stop.</p>
+        </div>
+
+        <label for="patientText">Your Spoken Message</label>
+
+        <textarea id="patientText"
+            placeholder="Your spoken words will appear here. You can also type your problem..."></textarea>
+
+        <button class="button secondary" onclick="startListening()">🎤 Speak Again</button>
+        <button class="button secondary" onclick="clearPatient()">🧹 Clear</button>
+        <button class="button" id="translatePatientBtn" onclick="translatePatient()">Translate for Doctor →</button>
+    </div>
+
+    <!-- ================= DOCTOR UNDERSTANDING ================= -->
+
+    <div class="card reveal">
+
+        <h2>🩺 Doctor's Understanding</h2>
+
+        <p class="description">
+            VOXSETU converts the patient's message into the language understood by the doctor.
+        </p>
+
+        <h3>Patient's Original Message</h3>
+        <div class="output empty" id="originalOutput">Patient's message will appear here.</div>
+
+        <h3>Translated Message for Doctor</h3>
+        <div class="output empty" id="doctorOutput">Translation will appear here.</div>
+
+        <button class="button secondary" onclick="speakText('doctorOutput','doctorLang')">🔊 Listen to Translation</button>
+        <button class="button secondary" onclick="copyOutput('doctorOutput')">📋 Copy</button>
+    </div>
+
+    <!-- ================= DOCTOR REPLY ================= -->
+
+    <div class="card reveal">
+
+        <h2>💬 Doctor's Voice / Reply</h2>
+
+        <p class="description">
+            The doctor can type a response. VOXSETU will translate it into the patient's mother tongue.
+        </p>
+
+        <label for="doctorText">Doctor's Message</label>
+        <textarea id="doctorText"
+            placeholder="Doctor can enter advice, instructions or a response here..."></textarea>
+
+        <button class="button" id="translateDoctorBtn" onclick="translateDoctor()">Translate for Patient →</button>
+
+        <h3>Patient's Language Translation</h3>
+        <div class="output empty" id="patientOutput">Doctor's translated reply will appear here.</div>
+
+        <button class="button pink" onclick="speakText('patientOutput','patientLang')">🔊 Listen to Doctor's Reply</button>
+        <button class="button secondary" onclick="copyOutput('patientOutput')">📋 Copy</button>
+        <button class="button secondary" onclick="clearDoctor()">🧹 Clear</button>
+
+        <div class="note">
+            <b>Important:</b> VOXSETU is a communication aid, not a medical decision tool.
+            Translations can contain errors. The doctor and patient should confirm critical details
+            such as medicine names, dosage, allergies and emergency instructions.
+            Do not delay urgent care to use this tool.
+        </div>
+    </div>
+
+    <!-- ================= HAPPY PATIENT (thumbs up) ================= -->
+
+    <div class="card happy reveal">
+        <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Smiling woman in a saree giving a thumbs up">
+            <circle cx="120" cy="160" r="112" fill="#f9e6ef"/>
+            <circle cx="120" cy="160" r="112" fill="none" stroke="#d47a9e" stroke-width="3" stroke-dasharray="6 10">
+                <animateTransform attributeName="transform" type="rotate" from="0 120 160" to="360 120 160" dur="25s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- saree body -->
+            <path d="M52 300 Q56 212 120 200 Q184 212 188 300 Z" fill="#28634c"/>
+            <path d="M92 204 L158 300 L188 300 Q182 232 150 208 Z" fill="#d47a9e"/>
+            <path d="M92 204 L158 300" stroke="#f3c969" stroke-width="5"/>
+
+            <!-- neck, bun, head -->
+            <rect x="110" y="168" width="20" height="36" fill="#c98b62"/>
+            <circle cx="120" cy="92" r="20" fill="#2b1d16"/>
+            <circle cx="132" cy="86" r="5" fill="#f3f3f3"/>
+            <circle cx="138" cy="94" r="4" fill="#f3f3f3"/>
+            <ellipse cx="120" cy="138" rx="37" ry="42" fill="#d29a6f"/>
+            <path d="M82 140 Q78 94 120 96 Q162 94 158 140 Q150 112 120 111 Q90 112 82 140Z" fill="#2b1d16"/>
+
+            <!-- earrings -->
+            <circle cx="83" cy="150" r="5" fill="#f3c969"><animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 0" dur="1.2s" repeatCount="indefinite"/></circle>
+            <circle cx="157" cy="150" r="5" fill="#f3c969"><animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 0" dur="1.2s" repeatCount="indefinite"/></circle>
+
+            <!-- face -->
+            <circle cx="120" cy="122" r="3.5" fill="#c0392b"/>
+            <path d="M102 138 Q108 131 114 138" fill="none" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M126 138 Q132 131 138 138" fill="none" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="100" cy="152" rx="7" ry="4" fill="#e88b9a" opacity="0.6"/>
+            <ellipse cx="140" cy="152" rx="7" ry="4" fill="#e88b9a" opacity="0.6"/>
+            <path d="M105 155 Q120 173 135 155 Z" fill="#fff" stroke="#7a3b2a" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <!-- raised arm with thumbs up (wiggles) -->
+            <g>
+                <animateTransform attributeName="transform" type="rotate" values="0 170 220;-8 170 220;0 170 220;-8 170 220;0 170 220" dur="2s" repeatCount="indefinite"/>
+                <path d="M168 222 Q196 205 198 165" fill="none" stroke="#d29a6f" stroke-width="19" stroke-linecap="round"/>
+                <path d="M168 222 Q182 214 188 204" fill="none" stroke="#d47a9e" stroke-width="22" stroke-linecap="round"/>
+                <ellipse cx="198" cy="166" rx="12" ry="4" fill="none" stroke="#f3c969" stroke-width="3"/>
+                <ellipse cx="198" cy="172" rx="12" ry="4" fill="none" stroke="#28634c" stroke-width="3"/>
+                <rect x="190" y="104" width="13" height="32" rx="6.5" fill="#d29a6f"/>
+                <rect x="183" y="127" width="31" height="33" rx="10" fill="#d29a6f"/>
+                <line x1="188" y1="138" x2="210" y2="138" stroke="#a8704a" stroke-width="2" stroke-linecap="round"/>
+                <line x1="188" y1="147" x2="210" y2="147" stroke="#a8704a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- sparkles -->
+            <g fill="#f3c969">
+                <path d="M222 100 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"><animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/></path>
+                <path d="M172 84 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.5s" repeatCount="indefinite"/></path>
+                <path d="M226 160 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="1s" repeatCount="indefinite"/></path>
+            </g>
+        </svg>
+
+        <div>
+            <p class="quote">
+                "मी आता माझ्या डॉक्टरांशी माझ्याच भाषेत बोलू शकते!"
+                <small>"Now I can talk to my doctor in my own language!" — a happy VOXSETU patient 👍</small>
+            </p>
+            <div class="stats">
+                <div class="stat"><b>10</b><span>Indian languages</span></div>
+                <div class="stat"><b>🎤</b><span>Voice in & voice out</span></div>
+                <div class="stat"><b>0</b><span>Typing needed</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <div class="card reveal">
+        <h2>How VOXSETU Works</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="icon">🗣️</span>
+                <h3>01. Speak</h3>
+                <p>The patient speaks in their comfortable regional language.</p>
+            </div>
+            <div class="step">
+                <span class="icon">🌉</span>
+                <h3>02. Translate</h3>
+                <p>VOXSETU converts the speech into text and translates it.</p>
+            </div>
+            <div class="step">
+                <span class="icon">🩺</span>
+                <h3>03. Understand</h3>
+                <p>The doctor understands the patient and replies in their language.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <h2>VOXSETU ♡</h2>
+    <p>Breaking Language Barriers in Healthcare.</p>
+    <p>Every Voice Matters. Every Patient Deserves Care.</p>
+    <p>© 2026 VOXSETU Healthcare Project</p>
+</footer>
+
+
+<script>
+
+// ================= LANGUAGE SETTINGS =================
+
+const languageCodes = {
+    en: "en-IN", hi: "hi-IN", mr: "mr-IN", te: "te-IN", kn: "kn-IN",
+    ta: "ta-IN", bn: "bn-IN", gu: "gu-IN", ml: "ml-IN", pa: "pa-IN"
+};
+
+function startApp() {
+    document.getElementById("mainApp").scrollIntoView({ behavior: "smooth" });
+}
+
+function swapLanguages() {
+    const p = document.getElementById("patientLang");
+    const d = document.getElementById("doctorLang");
+    const tmp = p.value;
+    p.value = d.value;
+    d.value = tmp;
+    showStatus("Languages swapped.");
+}
+
+// ================= STATUS =================
+
+function showStatus(message, isError = false) {
+    const el = document.getElementById("status");
+    el.innerText = message;
+    el.classList.toggle("error", isError);
+}
+
+function setOutput(id, text) {
+    const el = document.getElementById(id);
+    el.innerText = text;
+    el.classList.remove("empty");
+    el.classList.remove("flash");
+    void el.offsetWidth;          // restart animation
+    el.classList.add("flash");
+}
+
+function showLoader(id) {
+    const el = document.getElementById(id);
+    el.classList.remove("empty");
+    el.innerHTML = '<span class="loader">Translating <i></i><i></i><i></i></span>';
+}
+
+// ================= VOICE RECOGNITION =================
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition;
+let isListening = false;
+let committedText = "";
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;      // keep listening until user presses again
+    recognition.interimResults = true;
+
+    recognition.onstart = function () {
+        isListening = true;
+        committedText = document.getElementById("patientText").value.trim();
+        document.getElementById("micWrap").classList.add("listening");
+        document.getElementById("micStatus").innerText = "Listening... Speak now!";
+    };
+
+    recognition.onresult = function (event) {
+        let finalText = "";
+        let temporaryText = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+                finalText += event.results[i][0].transcript + " ";
+            } else {
+                temporaryText += event.results[i][0].transcript;
+            }
+        }
+
+        document.getElementById("patientText").value =
+            (committedText ? committedText + " " : "") + (finalText + temporaryText).trim();
+    };
+
+    recognition.onend = function () {
+        isListening = false;
+        document.getElementById("micWrap").classList.remove("listening");
+        document.getElementById("micStatus").innerText = "Recording finished. Check your message.";
+    };
+
+    recognition.onerror = function (event) {
+        isListening = false;
+        document.getElementById("micWrap").classList.remove("listening");
+
+        let msg = "Microphone error: " + event.error;
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            msg = "Microphone blocked. Allow mic access in the browser (and open the page via http://localhost, not as a file).";
+        } else if (event.error === "no-speech") {
+            msg = "No speech heard. Please try again and speak a little louder.";
+        } else if (event.error === "network") {
+            msg = "Speech recognition needs an internet connection.";
+        }
+        document.getElementById("micStatus").innerText = msg;
+        showStatus(msg, true);
+    };
+}
+
+function startListening() {
+    if (!recognition) {
+        showStatus("Voice recognition is not supported here. Please use Google Chrome or Microsoft Edge — or type your message.", true);
+        return;
+    }
+
+    if (isListening) {
+        recognition.stop();
+        return;
+    }
+
+    recognition.lang = languageCodes[document.getElementById("patientLang").value];
+
+    try {
+        recognition.start();
+    } catch (e) {
+        showStatus("Microphone is busy. Please wait a second and try again.", true);
+    }
+}
+
+// ================= TRANSLATION =================
+// 1) Tries your own AI backend (/api/translate) if the page is served by server.js
+// 2) Falls back to free online translation so it ALWAYS works, even when opened directly
+
+async function translateViaBackend(text, from, to, purpose) {
+    if (!location.protocol.startsWith("http")) throw new Error("No backend (opened as file)");
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+
+    try {
+        const response = await fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, from, to, purpose }),
+            signal: controller.signal
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.translation) {
+            throw new Error(data.error || "Backend translation failed");
+        }
+        return data.translation;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function translateViaGoogle(text, from, to) {
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&dt=t" +
+        "&sl=" + encodeURIComponent(from) +
+        "&tl=" + encodeURIComponent(to) +
+        "&q=" + encodeURIComponent(text);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Google translate failed");
+
+    const data = await response.json();
+    const result = data[0].map(part => part[0]).join("");
+    if (!result) throw new Error("Empty translation");
+    return result;
+}
+
+async function translateViaMyMemory(text, from, to) {
+    const url = "https://api.mymemory.translated.net/get?q=" +
+        encodeURIComponent(text.slice(0, 500)) +
+        "&langpair=" + from + "|" + to;
+
+    const response = await fetch(url);
+    const data = await response.json();
+    if (!data.responseData || !data.responseData.translatedText) {
+        throw new Error("MyMemory translate failed");
+    }
+    return data.responseData.translatedText;
+}
+
+async function translateText(text, from, to, purpose) {
+    if (from === to) return text;
+
+    const attempts = [
+        () => translateViaBackend(text, from, to, purpose),
+        () => translateViaGoogle(text, from, to),
+        () => translateViaMyMemory(text, from, to)
+    ];
+
+    let lastError;
+    for (const attempt of attempts) {
+        try {
+            return await attempt();
+        } catch (err) {
+            lastError = err;
+            console.warn("Translation attempt failed:", err.message);
+        }
+    }
+    throw new Error("Could not translate. Please check your internet connection. (" + lastError.message + ")");
+}
+
+// ================= PATIENT → DOCTOR =================
+
+async function translatePatient() {
+    const text = document.getElementById("patientText").value.trim();
+    const from = document.getElementById("patientLang").value;
+    const to = document.getElementById("doctorLang").value;
+    const btn = document.getElementById("translatePatientBtn");
+
+    if (!text) {
+        showStatus("Please speak or type your health problem first.", true);
+        return;
+    }
+
+    if (isListening) recognition.stop();
+
+    setOutput("originalOutput", text);
+    showLoader("doctorOutput");
+    showStatus("VOXSETU is translating the patient's message...");
+    btn.disabled = true;
+
+    try {
+        const translation = await translateText(text, from, to, "doctor");
+        setOutput("doctorOutput", translation);
+        showStatus("Translation completed! The doctor can now read the message.");
+        document.getElementById("doctorOutput").scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+        setOutput("doctorOutput", "⚠️ " + error.message);
+        showStatus("Error: " + error.message, true);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+// ================= DOCTOR → PATIENT =================
+
+async function translateDoctor() {
+    const text = document.getElementById("doctorText").value.trim();
+    const from = document.getElementById("doctorLang").value;
+    const to = document.getElementById("patientLang").value;
+    const btn = document.getElementById("translateDoctorBtn");
+
+    if (!text) {
+        showStatus("Please enter the doctor's reply.", true);
+        return;
+    }
+
+    showLoader("patientOutput");
+    showStatus("Translating doctor's response...");
+    btn.disabled = true;
+
+    try {
+        const translation = await translateText(text, from, to, "patient");
+        setOutput("patientOutput", translation);
+        showStatus("Doctor's reply translated successfully!");
+    } catch (error) {
+        setOutput("patientOutput", "⚠️ " + error.message);
+        showStatus("Error: " + error.message, true);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+// ================= TEXT TO SPEECH =================
+
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) {
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakText(outputId, languageId) {
+    const el = document.getElementById(outputId);
+    const text = el.innerText.trim();
+
+    if (!text || el.classList.contains("empty") || text.startsWith("⚠️") || text.startsWith("Translating")) {
+        showStatus("There is no message to read yet.", true);
+        return;
+    }
+
+    const lang = document.getElementById(languageId).value;
+    const locale = languageCodes[lang];
+
+    const voice = voices.find(v => v.lang === locale) ||
+                  voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+
+    // Browser has a voice for this language → use it
+    if (window.speechSynthesis && (voice || lang === "en")) {
+        speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = locale;
+        if (voice) speech.voice = voice;
+        speech.rate = 0.85;
+        speech.pitch = 1;
+        speechSynthesis.speak(speech);
+        showStatus("🔊 Speaking...");
+        return;
+    }
+
+    // No local voice (common for Marathi/Tamil/etc.) → online voice fallback
+    const audio = new Audio(
+        "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + lang +
+        "&q=" + encodeURIComponent(text.slice(0, 200))
+    );
+    audio.play()
+        .then(() => showStatus("🔊 Speaking..."))
+        .catch(() => showStatus("No voice available for this language on this device. Try Chrome on Android, or install the language voice.", true));
+}
+
+// ================= CLEAR & COPY =================
+
+function resetOutput(id, placeholder) {
+    const el = document.getElementById(id);
+    el.innerText = placeholder;
+    el.classList.add("empty");
+}
+
+function clearPatient() {
+    if (isListening) recognition.stop();
+    document.getElementById("patientText").value = "";
+    resetOutput("originalOutput", "Patient's message will appear here.");
+    resetOutput("doctorOutput", "Translation will appear here.");
+    showStatus("Patient message cleared.");
+}
+
+function clearDoctor() {
+    document.getElementById("doctorText").value = "";
+    resetOutput("patientOutput", "Doctor's translated reply will appear here.");
+    showStatus("Doctor's message cleared.");
+}
+
+function copyOutput(id) {
+    const el = document.getElementById(id);
+    const text = el.innerText.trim();
+    if (!text || el.classList.contains("empty") || text.startsWith("⚠️")) {
+        showStatus("There is no translation to copy.", true);
+        return;
+    }
+    if (!navigator.clipboard) {
+        showStatus("Clipboard is not available in this browser.", true);
+        return;
+    }
+    navigator.clipboard.writeText(text)
+        .then(() => showStatus("📋 Translation copied to clipboard."))
+        .catch(() => showStatus("Could not copy. Please select the text and copy it manually.", true));
+}
+
+// Stop the mic if the patient changes language mid-recording
+document.getElementById("patientLang").addEventListener("change", () => {
+    if (isListening) {
+        recognition.stop();
+        showStatus("Language changed. Tap the microphone to start again.");
+    }
+});
+
+// ================= SCROLL REVEAL ANIMATION =================
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>
